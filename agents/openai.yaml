@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub README 管理器"
+  short_description: "依据真实数据设计 README，支持 GitHub API 版式预览及安全更新发布"
+  default_prompt: "使用 $github-readme-manager 分析我的项目或 GitHub 账号，生成 README 预览并保留手写内容。"

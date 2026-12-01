@@ -1,0 +1,9 @@
+[project]
+name = "github-readme-manager"
+version = "0.1.0"
+description = "Evidence-based README design and safe managed updates for Agent Skills"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.unittest]
+start-directory = "tests"
