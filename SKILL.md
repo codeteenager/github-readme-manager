@@ -40,14 +40,14 @@ python3 scripts/github_auth.py --login
 1. 先读取现有 README 和 Git 状态，再读 [project-analysis.md](references/project-analysis.md)。
 2. 本地运行 `python3 scripts/analyze_project.py --path /absolute/project --output /tmp/project-evidence.json`；远程运行 `python3 scripts/github_snapshot.py --scope repository --repo OWNER/REPO --output /tmp/repository-evidence.json`。缺失 README 或 API 失败需说明，不能写成“没有项目功能”。
 3. 清单只提供 manifest 依据，按需读取核心代码和文档以验证能力、安装命令、部署和 License。不要运行项目依赖安装或项目脚本，除非用户另行授权。
-4. 读取 [readme-design.md](references/readme-design.md) 和 [readme-writing-policy.md](references/readme-writing-policy.md)，选择极简专业、产品展示、技术文档风。`templates/project-readme.md` 是可调整的结构参考，不是强制章节。
+4. 读取 [readme-styles.md](references/readme-styles.md) 和 [readme-writing-policy.md](references/readme-writing-policy.md)，选择极简专业、产品展示、技术文档风。`templates/project-readme.md` 是可调整的结构参考，不是强制章节。
 5. 由当前代理生成 Markdown；不需要另一个模型服务。将生成内容单独存到临时文件，继续下方安全更新流程。
 
 ## README 视觉设计规范加载与执行
 
 在执行 GitHub Profile README 创建、生成、优化或更新任务时，必须优先读取并遵循：
 
-`references/README-DESIGN-GUIDELINES.md`
+`references/readme-design-guidelines.md`
 
 该文件是 README 视觉设计和排版的统一标准，必须贯穿整个生成过程，不得仅在最终检查阶段参考。
 
@@ -86,7 +86,7 @@ python3 scripts/github_auth.py --login
 
 ## 个人主页 README
 
-1. 创建、生成、优化或更新时，**优先读取 [README-DESIGN-GUIDELINES.md](references/README-DESIGN-GUIDELINES.md)**，再读 [profile-readme.md](references/profile-readme.md) 的检查与创建流程。通过 `gh api user` 验证账号，再检查 `USERNAME/USERNAME` 仓库元信息和默认分支根目录 README；不能用当前工程 README 或旧候选稿替代。
+1. 创建、生成、优化或更新时，**优先读取 [readme-design-guidelines.md](references/readme-design-guidelines.md)**，再读 [profile-readme.md](references/profile-readme.md) 的检查与创建流程。通过 `gh api user` 验证账号，再检查 `USERNAME/USERNAME` 仓库元信息和默认分支根目录 README；不能用当前工程 README 或旧候选稿替代。
 2. **仓库存在则直接获取原版**，报告仓库、分支、文件路径和 SHA；只是查看/预览时到此进入原版展示，不额外生成文案或采集全年活动。仓库缺失时按参考文档区分“不存在”和“无权限/网络失败”，给出详细创建步骤；经明确确认后才创建公开同名仓库并初始化 README，再重新读取验证。仓库存在但 README 缺失/为空，或仓库私有时分别处理，不重复建仓、不擅自公开。
 3. 用户要求生成/优化后，才执行 `python3 scripts/github_snapshot.py --scope account --days 365 --output /tmp/account-evidence.json`。默认只使用公开证据；候选稿与原版分开保存和标注。
 4. 只有用户同意统计私有活动时使用 `--include-private`，仍永远匿名，不提供显示私有名称的选项。组织成员关系不等同于雇佣关系。

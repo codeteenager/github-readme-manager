@@ -20,6 +20,7 @@ python3 scripts/github_snapshot.py --scope account --output /tmp/profile-evidenc
 python3 scripts/update_readme.py --file README.md --content-file /tmp/generated.md --mode preview
 python3 scripts/validate_readme.py --file README.md
 python3 scripts/preview_github.py --file /absolute/README.candidate.md --repo OWNER/REPO --output-dir /absolute/new-preview-directory
+python3 scripts/publish_readme.py --repo /absolute/checkout
 python3 -m unittest discover -s tests -v
 ```
 
@@ -44,7 +45,7 @@ Markdown 校验是保守静态检查，不保证所有 GitHub Markdown 语法或
 - `templates/`：可调整的项目/主页结构
 - `scripts/`：授权、采集、本地分析、校验、更新和发布
 - `tests/`：离线边界测试，不接触实际 GitHub 账号
+- `LICENSE`：MIT 协议
+- `CONTRIBUTING.md`：贡献指南
+- `SECURITY.md`：安全说明
 
-## 第三方来源
-
-`account_evidence.py` 改编自 [wuisabel-gif/readme-auto-update](https://github.com/wuisabel-gif/readme-auto-update)，MIT 许可见 `THIRD_PARTY_LICENSE.txt`。其余实现为本工程新增；不擅自替用户指定项目总体 License。

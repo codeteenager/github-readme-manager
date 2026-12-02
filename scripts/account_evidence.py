@@ -28,7 +28,7 @@ fragment ReadmeRepository on Repository {
 """
 
 QUERY = REPOSITORY_FIELDS + """
-query ReadmeAutoUpdateSnapshot($from: DateTime!, $to: DateTime!, $organizationsCursor: String, $repositoriesCursor: String, $issuesCursor: String) {
+query ReadmeManagerSnapshot($from: DateTime!, $to: DateTime!, $organizationsCursor: String, $repositoriesCursor: String, $issuesCursor: String) {
   viewer {
     login name bio company location websiteUrl avatarUrl(size: 160)
     organizations(first: 100, after: $organizationsCursor) { nodes { login } pageInfo { hasNextPage endCursor } }
@@ -66,7 +66,7 @@ query ReadmeAutoUpdateSnapshot($from: DateTime!, $to: DateTime!, $organizationsC
 
 
 ORGANIZATIONS_PAGE_QUERY = """
-query ReadmeAutoUpdateOrganizations($organizationsCursor: String) {
+query ReadmeManagerOrganizations($organizationsCursor: String) {
   viewer {
     organizations(first: 100, after: $organizationsCursor) { nodes { login } pageInfo { hasNextPage endCursor } }
   }
@@ -75,7 +75,7 @@ query ReadmeAutoUpdateOrganizations($organizationsCursor: String) {
 
 
 REPOSITORIES_PAGE_QUERY = REPOSITORY_FIELDS + """
-query ReadmeAutoUpdateRepositories($repositoriesCursor: String) {
+query ReadmeManagerRepositories($repositoriesCursor: String) {
   viewer {
     repositories(
       first: 100
@@ -89,7 +89,7 @@ query ReadmeAutoUpdateRepositories($repositoriesCursor: String) {
 
 
 ISSUES_PAGE_QUERY = REPOSITORY_FIELDS + """
-query ReadmeAutoUpdateIssues($from: DateTime!, $to: DateTime!, $issuesCursor: String) {
+query ReadmeManagerIssues($from: DateTime!, $to: DateTime!, $issuesCursor: String) {
   viewer {
     contributionsCollection(from: $from, to: $to) {
       issueContributions(first: 100, after: $issuesCursor) {
@@ -137,7 +137,7 @@ def graphql(token: str, variables: dict, query: str = QUERY) -> dict:
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "readme-auto-update-skill/1",
+            "User-Agent": "github-readme-manager/0.1",
         },
         method="POST",
     )
@@ -474,7 +474,6 @@ def arguments() -> argparse.Namespace:
         default=30,
     )
     parser.add_argument("--output", default="-", help="JSON path, or - for stdout")
-    parser.add_argument("--show-private-names", action="store_true")
     parser.add_argument("--exclude-private", dest="include_private", action="store_false")
     parser.add_argument("--exclude-owned", dest="include_owned", action="store_false")
     parser.add_argument(
@@ -487,6 +486,7 @@ def arguments() -> argparse.Namespace:
         include_owned=True,
         include_organizations=True,
         include_open_source=True,
+        show_private_names=False,
     )
     return parser.parse_args()
 
@@ -509,7 +509,7 @@ def main() -> int:
             output.write_text(rendered, encoding="utf-8")
         return 0
     except Exception as exc:
-        print(f"github_snapshot: {exc}", file=sys.stderr)
+        print(f"account_evidence: {exc}", file=sys.stderr)
         return 1
 
 

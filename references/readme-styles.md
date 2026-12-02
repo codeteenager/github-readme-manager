@@ -9,6 +9,6 @@
 
 依项目证据推荐，可以接受用户指定。所有风格都优先 GitHub Markdown 兼容，不依赖 CSS/JavaScript；图表使用已验证架构的 Mermaid 或实际图片。
 
-个人主页创建、生成、优化或更新前，优先读取 [README 视觉设计与排版规范](README-DESIGN-GUIDELINES.md)，先规划风格、配色、布局和组件，再编写 Markdown 并迭代验收。结合 [GitHub Markdown 编写规范](github-markdown-rules.md)，按官方语法而非普通网页布局设计，并区分 GFM 解析与 GitHub 页面额外处理。已有原版只读预览不受下面的候选稿取舍建议影响。
+个人主页创建、生成、优化或更新前，优先读取 [README 视觉设计与排版规范](readme-design-guidelines.md)，先规划风格、配色、布局和组件，再编写 Markdown 并迭代验收。结合 [GitHub Markdown 编写规范](github-markdown-rules.md)，按官方语法而非普通网页布局设计，并区分 GFM 解析与 GitHub 页面额外处理。已有原版只读预览不受下面的候选稿取舍建议影响。
 
 不生成虚假 Logo/截图，不凭空填演示 URL。图片要有明确 alt、仓库可访问路径和授权；没有素材就不设图片区。少量徽章可来自核验的 CI/版本/License 数据，不声称构建通过。技术图标仅反映实际技术，不做长墙。个人 GitHub 统计卡片默认省略，第三方服务可能失效或改变统计口径，用户明确需要再核查。

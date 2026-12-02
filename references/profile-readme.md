@@ -1,6 +1,6 @@
 # 个人主页规范
 
-创建、生成、优化或更新前，优先读取 [README 视觉设计与排版规范](README-DESIGN-GUIDELINES.md)，将其贯穿资料分析、设计规划、组件选择、Markdown 编写、渲染验收和迭代全过程，而非最后才检查。再读取 [GitHub Markdown 编写规范](github-markdown-rules.md) 与 [HTML 优先排版规范](github-html-layout.md)，确定官方主页条件、GFM 语法和 HTML 渲染边界。只读查看仍直接展示原版，不以视觉标准擅自改写。
+创建、生成、优化或更新前，优先读取 [README 视觉设计与排版规范](readme-design-guidelines.md)，将其贯穿资料分析、设计规划、组件选择、Markdown 编写、渲染验收和迭代全过程，而非最后才检查。再读取 [GitHub Markdown 编写规范](github-markdown-rules.md) 与 [HTML 优先排版规范](github-html-layout.md)，确定官方主页条件、GFM 语法和 HTML 渲染边界。只读查看仍直接展示原版，不以视觉标准擅自改写。
 
 ## 先定位仓库与原版内容
 
