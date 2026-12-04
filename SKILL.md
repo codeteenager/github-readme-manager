@@ -1,6 +1,20 @@
 ---
 name: github-readme-manager
+display_name: GitHub README 管理器
+display_name_en: GitHub README Manager
 description: Design, generate, optimize and safely synchronize project or GitHub profile READMEs. Check and read existing profile repositories first, guide confirmed profile repository creation when absent, and offer GitHub API-rendered previews and explicitly confirmed README-only publishing; not general GitHub management.
+description_zh: 设计、生成、优化并安全同步项目或个人主页的 GitHub README，支持证据采集、渲染预览与人工确认发布。
+description_en: Design, generate, optimize and safely synchronize GitHub READMEs for projects or profiles, with evidence collection, rendered previews and human-confirmed publication.
+examples_zh:
+- "为我生成个人主页 README 并预览版式"
+- "优化当前项目 README 的排版布局"
+- "只更新 README 的自动管理区域，保留其他内容"
+examples_en:
+- "Generate a profile README for me and preview the layout"
+- "Optimize the current project README layout"
+- "Update only the managed section of the README, keeping the rest"
+version: 1.0.0
+author: "Jacob"
 ---
 
 # GitHub README Manager
